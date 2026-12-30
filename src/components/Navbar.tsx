@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { BRAND } from "../data/brand";
+import { BrandLogoLockup } from "./BrandLogo";
 
 interface NavbarProps {
   bagCount: number;
@@ -37,20 +38,9 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-8">
-        <a href="#top" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-[#C99A55]/50 bg-[#FFFBF5] text-[#B88332] shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="sm:h-5 sm:w-5">
-              <path d="M12 20.3c-.4 0-7.8-4.7-7.8-10.1 0-2.6 2-4.6 4.4-4.6 1.5 0 2.7.8 3.4 2 .7-1.2 1.9-2 3.4-2 2.4 0 4.4 2 4.4 4.6 0 5.4-7.4 10.1-7.8 10.1z" />
-            </svg>
-          </span>
-          <div className="min-w-0 leading-tight">
-            <span className="block truncate font-serif text-lg sm:text-2xl font-semibold tracking-wide text-[#2A150D]">
-              {BRAND.displayName}
-            </span>
-            <span className="block truncate text-[8.5px] sm:text-[9px] uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#9A6A23]">
-              by Isa · Chennai
-            </span>
-          </div>
+        <a href="#top" className="group flex min-w-0 items-center" aria-label={`${BRAND.displayName} Home`}>
+          <BrandLogoLockup compact size="sm" className="sm:hidden" />
+          <BrandLogoLockup size="md" className="hidden sm:inline-flex" />
         </a>
 
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">

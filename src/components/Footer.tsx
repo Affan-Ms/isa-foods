@@ -1,5 +1,6 @@
 import { MapPin, Phone } from "lucide-react";
 import { BRAND } from "../data/brand";
+import { BrandLogoMark } from "./BrandLogo";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -28,10 +29,15 @@ export function Footer() {
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#D8BE9E]">
           <div className="md:col-span-5">
-            <p className="font-script text-3xl text-[#B86A68]">{BRAND.inviteLine}</p>
-            <h3 className="mt-1 font-serif text-4xl font-semibold text-gold-gradient">
-              {BRAND.name}
-            </h3>
+            <div className="flex items-center gap-4 mb-3">
+              <BrandLogoMark size={64} className="shrink-0 drop-shadow-[0_6px_14px_rgba(143,93,24,0.16)]" />
+              <div>
+                <p className="font-script text-2xl sm:text-3xl text-[#B86A68] leading-none">{BRAND.inviteLine}</p>
+                <h3 className="mt-0.5 font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient leading-tight">
+                  {BRAND.name}
+                </h3>
+              </div>
+            </div>
             <p className="mt-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#7E5E4F]">
               {BRAND.subtitle} · {BRAND.secondaryTagline}
             </p>
