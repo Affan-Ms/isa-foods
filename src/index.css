@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #2A150D;
+  --color-cocoa: #3D2116;
+  --color-truffle: #5C3E30;
+  --color-ganache: #7A5847;
+  --color-gold: #C28C3A;
+  --color-gold-deep: #9A6A23;
+  --color-blush: #D99592;
+  --color-blush-deep: #B66765;
+  --color-cream: #FBF5EC;
+  --color-cream-soft: #F3E7D7;
+  --color-cream-muted: #7E5E4F;
+  --color-sage: #8EA97A;
+  --color-sage-deep: #4A603B;
+  --color-sage-light: #EEF2E8;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FBF5EC;
+    color: #2A150D;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FBF5EC;
+    color: #2A150D;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle warm sugar-dust texture */
+.grain-overlay {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(184, 131, 50, 0.08) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Rich antique gold text gradient tailored for warm ivory backgrounds */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #9A6820 0%, #C8923E 42%, #8F5D18 75%, #BA8432 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Blush-cream awning stripes inspired by the official stall poster */
+.awning-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #D69491 0px,
+    #D69491 32px,
+    #FCF1EC 32px,
+    #FCF1EC 64px
+  );
+}
+
+/* Infinite marquee */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Warm light scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4E8D9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0B08A;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B88332;
+}
+
+:focus-visible {
+  outline: 2px solid #B88332;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Safe touch handling for mobile 3D canvases & drawers */
+.touch-pan-y {
+  touch-action: pan-y;
+}
